@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>$MICROTROLL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Permanent+Marker&family=Caveat:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,7 +13,7 @@
         }
 
         body {
-            font-family: 'Courier New', monospace;
+            font-family: 'Caveat', cursive;
             background: #fff;
             color: #000;
             overflow-x: hidden;
@@ -29,14 +30,15 @@
             justify-content: space-between;
             align-items: center;
             background: #fff;
-            border-bottom: 2px solid #000;
+            border-bottom: 3px solid #000;
             z-index: 1000;
         }
 
         .ticker {
-            font-size: 1.5rem;
+            font-size: 2rem;
             font-weight: bold;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
+            font-family: 'Permanent Marker', cursive;
         }
 
         .top-buttons {
@@ -46,54 +48,107 @@
         }
 
         .btn {
-            padding: 10px 25px;
+            padding: 12px 28px;
             background: #000;
             color: #fff;
             text-decoration: none;
-            border: 2px solid #000;
+            border: 3px solid #000;
             font-weight: bold;
-            font-size: 1rem;
+            font-size: 1.2rem;
             transition: all 0.3s ease;
             cursor: pointer;
+            font-family: 'Permanent Marker', cursive;
+            transform: rotate(-1deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn:hover {
             background: #fff;
             color: #000;
+            transform: rotate(1deg);
         }
 
-        .contract-display {
-            padding: 10px 20px;
-            border: 2px solid #000;
+        .btn-icon {
+            padding: 10px 12px;
+        }
+
+        .btn-icon img {
+            width: 28px;
+            height: 28px;
+            display: block;
+            filter: invert(1);
+        }
+
+        .btn-icon:hover img {
+            filter: invert(0);
+        }
+
+        .contract-btn {
+            padding: 12px 22px;
+            border: 3px solid #000;
             background: #f5f5f5;
-            color: #000;
-            font-size: 0.9rem;
-            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-family: 'Caveat', cursive;
+            font-weight: bold;
+            transform: rotate(1deg);
             cursor: pointer;
             transition: all 0.3s ease;
-            user-select: none;
-            appearance: none;
-            max-width: min(620px, 70vw);
-            overflow-wrap: anywhere;
+            position: relative;
         }
 
-        .contract-display:hover {
+        .contract-btn:hover {
             background: #000;
             color: #fff;
         }
 
-        .contract-display.copied {
+        .contract-btn:active {
+            transform: rotate(1deg) scale(0.95);
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
             background: #000;
             color: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .copy-notification.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Main Content */
         .main-content {
-            height: 100vh;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 20px 100px 20px;
+        }
+
+        /* Logo Block - Big Hero Section */
+        .logo-block {
+            width: 100%;
+            height: 70vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding-top: 80px;
+            margin-bottom: 60px;
+            background: #fff;
+            border-radius: 15px;
+            position: relative;
         }
 
         .logo-container {
@@ -101,7 +156,7 @@
         }
 
         .troll-logo {
-            width: 60px;
+            width: 40px;
             height: auto;
             image-rendering: crisp-edges;
             image-rendering: -moz-crisp-edges;
@@ -110,34 +165,101 @@
 
         @keyframes subtle-float {
             0%, 100% {
-                transform: translateY(0);
+                transform: translateY(0) rotate(-2deg);
             }
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-15px) rotate(2deg);
             }
+        }
+
+        /* Chart Section */
+        .chart-section {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Permanent Marker', cursive;
+            transform: rotate(-1deg);
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 600px;
+            border: 3px dashed #000;
+            border-radius: 15px;
+            background: #f5f5f5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
         }
 
         /* Video Section */
         .video-section {
-            position: relative;
             width: 100%;
-            height: 100vh;
-            overflow: hidden;
+            max-width: 1200px;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .video-container {
-            width: 100%;
-            height: 100%;
+            border: 3px dashed #000;
+            border-radius: 15px;
+            background: #000;
             position: relative;
+            overflow: hidden;
+            display: inline-block;
         }
 
         .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-ticker {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: 'Permanent Marker', cursive;
+            transform: rotate(-1deg);
+            display: inline-block;
         }
 
         /* Responsive */
+        @media (max-width: 1024px) {
+            .chart-container {
+                height: 500px;
+            }
+
+            .logo-block {
+                height: 60vh;
+            }
+        }
+
         @media (max-width: 768px) {
             .top-bar {
                 flex-direction: column;
@@ -146,7 +268,7 @@
             }
 
             .ticker {
-                font-size: 1.2rem;
+                font-size: 1.5rem;
             }
 
             .top-buttons {
@@ -155,85 +277,179 @@
             }
 
             .btn {
-                padding: 8px 20px;
+                padding: 10px 22px;
+                font-size: 1rem;
+            }
+
+            .btn-icon {
+                padding: 8px 10px;
+            }
+
+            .btn-icon img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .contract-btn {
+                font-size: 0.9rem;
+                padding: 10px 18px;
+            }
+
+            .troll-logo {
+                width: 60px;
+            }
+
+            .main-content {
+                padding: 100px 15px 80px 15px;
+            }
+
+            .chart-container {
+                height: 400px;
+            }
+
+            .logo-block {
+                height: 50vh;
+                margin-bottom: 40px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .chart-section,
+            .video-section {
+                margin-bottom: 30px;
+            }
+
+            .copy-notification {
+                right: 15px;
+                top: 80px;
                 font-size: 0.9rem;
             }
 
-            .contract-display {
-                font-size: 0.75rem;
-                padding: 8px 15px;
+            .footer-ticker {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chart-container {
+                height: 350px;
+            }
+
+            .logo-block {
+                height: 40vh;
             }
 
             .troll-logo {
                 width: 50px;
             }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .footer-ticker {
+                font-size: 1.4rem;
+            }
         }
     </style>
 </head>
 <body>
+<!-- Copy Notification -->
+<div id="copyNotification" class="copy-notification">
+    Copied! ✓
+</div>
+
 <!-- Top Bar -->
 <div class="top-bar">
     <div class="ticker">$MICROTROLL</div>
     <div class="top-buttons">
+        <a href="https://dexscreener.com/solana/d18pmt1xqgbc6grpezbsidkbvzzeugcadscwetsbxgun" target="_blank" class="btn btn-icon">
+            <img src="images/dex.png" alt="DexScreener">
+        </a>
         <a href="https://x.com/microtroll_sol" target="_blank" class="btn">X</a>
-        <button class="contract-display" type="button" data-contract="HkU2cMmgYwskAuWj1Z9LAaGZTRBBZUBKTk3DGoXZpump">CA HkU2cMmgYwskAuWj1Z9LAaGZTRBBZUBKTk3DGoXZpump</button>
+        <button class="contract-btn" onclick="copyContract()">CA</button>
     </div>
 </div>
 
 <!-- Main Content -->
 <div class="main-content">
-    <div class="logo-container">
-        <img src="images/troll-logo.png" alt="MicroTroll" class="troll-logo">
+    <!-- Big Logo Block -->
+    <div class="logo-block">
+        <div class="logo-container">
+            <img src="images/troll-logo.png" alt="MicroTroll" class="troll-logo">
+        </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="chart-section">
+        <div class="section-title">live chart</div>
+        <div class="chart-container">
+            <iframe
+                    id="dexscreener-embed"
+                    src="https://dexscreener.com/solana/d18pmt1xqgbc6grpezbsidkbvzzeugcadscwetsbxgun?embed=1&theme=light&trades=0&info=0"
+                    title="DexScreener Chart">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-section">
+        <div class="section-title">the legacy</div>
+        <div class="video-container">
+            <video autoplay loop muted playsinline>
+                <source src="images/vid.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
     </div>
 </div>
 
-<!-- Video Section -->
-<div class="video-section">
-    <div class="video-container">
-        <video autoplay loop muted playsinline>
-            <source src="images/vid.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    </div>
-</div>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-ticker">$MICROTROLL</div>
+</footer>
+
 <script>
-    const contractButton = document.querySelector('.contract-display');
-    const contractText = contractButton.dataset.contract;
-    const defaultLabel = contractButton.textContent;
+    // Contract address
+    const CONTRACT_ADDRESS = "HkU2cMmgYwskAuWj1Z9LAaGZTRBBZUBKTk3DGoXZpump";
+
+    function showCopyNotification() {
+        const notification = document.getElementById('copyNotification');
+        notification.classList.add('show');
+
+        setTimeout(function() {
+            notification.classList.remove('show');
+        }, 2000);
+    }
+
+    function copyWithFallback(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+    }
 
     async function copyContract() {
         try {
             if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(contractText);
+                await navigator.clipboard.writeText(CONTRACT_ADDRESS);
             } else {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = contractText;
-                tempInput.setAttribute('readonly', '');
-                tempInput.style.position = 'absolute';
-                tempInput.style.left = '-9999px';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
+                copyWithFallback(CONTRACT_ADDRESS);
             }
 
-            contractButton.textContent = 'CA COPIED';
-            contractButton.classList.add('copied');
-
-            setTimeout(() => {
-                contractButton.textContent = defaultLabel;
-                contractButton.classList.remove('copied');
-            }, 1400);
-        } catch (error) {
-            contractButton.textContent = 'COPY FAILED';
-
-            setTimeout(() => {
-                contractButton.textContent = defaultLabel;
-            }, 1400);
+            showCopyNotification();
+        } catch (err) {
+            copyWithFallback(CONTRACT_ADDRESS);
+            showCopyNotification();
         }
     }
-
-    contractButton.addEventListener('click', copyContract);
 </script>
 </body>
 </html>
